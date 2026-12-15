@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسلسل الهيكلي للذكاء الاصطناعي | AI • ML • DL • Gen AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: rgba(255, 255, 255, 0.1);
+      --ai: #3b82f6;
+      --ml: #10b981;
+      --dl: #8b5cf6;
+      --genai: #f59e0b;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #131c31 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 20px 70px;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--ai), var(--genai));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* Interactive Hierarchy Section */
+    .hierarchy-box {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 860px) {
+      .hierarchy-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Nested Concentric Circles */
+    .diagram-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circle {
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .circle:hover {
+      transform: scale(1.015);
+    }
+
+    .circle-label {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-top: 12px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.65);
+    }
+
+    .c-ai {
+      width: 340px;
+      height: 340px;
+      background: rgba(59, 130, 246, 0.14);
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      padding-top: 6px;
+    }
+
+    .c-ml {
+      width: 268px;
+      height: 268px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid rgba(16, 185, 129, 0.6);
+      margin-top: 10px;
+    }
+
+    .c-dl {
+      width: 196px;
+      height: 196px;
+      background: rgba(139, 92, 246, 0.18);
+      border: 2px solid rgba(139, 92, 246, 0.65);
+      margin-top: 10px;
+    }
+
+    .c-genai {
+      width: 120px;
+      height: 120px;
+      background: rgba(245, 158, 11, 0.24);
+      border: 2px solid rgba(245, 158, 11, 0.85);
+      margin-top: 12px;
+      justify-content: center;
+    }
+
+    .c-genai .circle-label {
+      margin-top: 0;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .circle.active {
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.18);
+      border-width: 3px;
+    }
+
+    @media (max-width: 420px) {
+      .c-ai { width: 290px; height: 290px; }
+      .c-ml { width: 225px; height: 225px; }
+      .c-dl { width: 162px; height: 162px; }
+      .c-genai { width: 98px; height: 98px; }
+    }
+
+    .hint-text {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    /* Details Panel */
+    .details-panel {
+      background: var(--surface-2);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .tab-btn[data-key="ai"].active { background: var(--ai); }
+    .tab-btn[data-key="ml"].active { background: var(--ml); color: #042f2e; }
+    .tab-btn[data-key="dl"].active { background: var(--dl); }
+    .tab-btn[data-key="genai"].active { background: var(--genai); color: #451a03; }
+
+    .detail-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .detail-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .detail-desc {
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .info-list li {
+      background: rgba(17, 24, 39, 0.7);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+    }
+
+    .info-list strong {
+      color: #e5e7eb;
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Comparison Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+      margin-bottom: 50px;
+    }
+
+    .level-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .level-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+    }
+
+    .level-card.ai::before { background: var(--ai); }
+    .level-card.ml::before { background: var(--ml); }
+    .level-card.dl::before { background: var(--dl); }
+    .level-card.genai::before { background: var(--genai); }
+
+    .level-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .level-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .level-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .example-box {
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .quiz-q {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--ai);
+    }
+
+    .quiz-opt.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--ml);
+    }
+
+    .quiz-opt.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-next {
+      background: var(--ai);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">🧠 <span>التسلسل الهيكلي للذكاء الاصطناعي</span></div>
+      <div class="nav-links">
+        <a href="#interactive">المخطط التفاعلي</a>
+        <a href="#levels">المستويات الأربعة</a>
+        <a href="#quiz">اختبر فهمك</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">AI ⊃ ML ⊃ DL ⊃ Gen AI</div>
+      <h1>كيف يرتبط الذكاء الاصطناعي وتعلم الآلة والتعلم العميق والذكاء التوليدي؟</h1>
+      <p>استكشف العلاقة الهرمية بين المفاهيم الأربعة الأكثر تأثيراً في التكنولوجيا الحديثة من المظلة الأوسع وحتى النماذج التوليدية.</p>
+    </header>
+
+    <!-- Interactive Hierarchy Diagram -->
+    <section id="interactive" class="hierarchy-box">
+      <div class="diagram-wrap">
+        <div class="circle c-ai active" data-key="ai" onclick="selectLevel('ai', event)">
+          <span class="circle-label">AI — الذكاء الاصطناعي</span>
+          <div class="circle c-ml" data-key="ml" onclick="selectLevel('ml', event)">
+            <span class="circle-label">ML — تعلم الآلة</span>
+            <div class="circle c-dl" data-key="dl" onclick="selectLevel('dl', event)">
+              <span class="circle-label">DL — التعلم العميق</span>
+              <div class="circle c-genai" data-key="genai" onclick="selectLevel('genai', event)">
+                <span class="circle-label">Gen AI<br>التوليدي</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint-text">اضغط على أي دائرة أو زر لعرض شرحها وأمثلتها</p>
+      </div>
+
+      <div class="details-panel">
+        <div class="tabs">
+          <button class="tab-btn active" data-key="ai" onclick="selectLevel('ai')">1. AI</button>
+          <button class="tab-btn" data-key="ml" onclick="selectLevel('ml')">2. ML</button>
+          <button class="tab-btn" data-key="dl" onclick="selectLevel('dl')">3. DL</button>
+          <button class="tab-btn" data-key="genai" onclick="selectLevel('genai')">4. Gen AI</button>
+        </div>
+
+        <h2 class="detail-title" id="dTitle"></h2>
+        <div class="detail-sub" id="dSub"></div>
+        <p class="detail-desc" id="dDesc"></p>
+
+        <ul class="info-list">
+          <li><strong>الآلية الأساسية:</strong> <span id="dHow"></span></li>
+          <li><strong>أشهر الأمثلة:</strong> <span id="dExamples"></span></li>
+          <li><strong>موقعها في الهرم:</strong> <span id="dRelation"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 Levels Overview -->
+    <section id="levels">
+      <h2 class="section-title">المقارنة السريعة بين المستويات الأربعة</h2>
+      <p class="section-sub">كل مستوى هو جزء متخصص داخل المستوى الذي يسبقه.</p>
+
+      <div class="cards-grid">
+        <article class="level-card ai">
+          <div class="level-num">المستوى الأول • الدائرة الكبرى</div>
+          <h3>الذكاء الاصطناعي (AI)</h3>
+          <p>أي تقنية تجعل الحاسوب يحاكي الذكاء البشري في التفكير واتخاذ القرار وحل المشكلات.</p>
+          <div class="example-box"><strong>مثال:</strong> أنظمة الملاحة الذكية، المساعدات الصوتية، الشطرنج الآلي.</div>
+        </article>
+
+        <article class="level-card ml">
+          <div class="level-num">المستوى الثاني • داخل AI</div>
+          <h3>تعلم الآلة (ML)</h3>
+          <p>خوارزميات تتعلم الأنماط من البيانات التاريخية للتنبؤ أو التصنيف دون برمجة كل قاعدة يدوياً.</p>
+          <div class="example-box"><strong>مثال:</strong> ترشيح الأفلام في Netflix، كشف الرسائل المزعجة (Spam).</div>
+        </article>
+
+        <article class="level-card dl">
+          <div class="level-num">المستوى الثالث • داخل ML</div>
+          <h3>التعلم العميق (DL)</h3>
+          <p>يستخدم شبكات عصبية اصطناعية متعددة الطبقات مستوحاة من الدماغ البشري لمعالجة بيانات معقدة.</p>
+          <div class="example-box"><strong>مثال:</strong> التعرف على الوجوه، السيارات ذاتية القيادة، الترجمة الفورية.</div>
+        </article>
+
+        <article class="level-card genai">
+          <div class="level-num">المستوى الرابع • داخل DL</div>
+          <h3>الذكاء التوليدي (Gen AI)</h3>
+          <p>نماذج متقدمة تتعلم بنية البيانات لتبتكر محتوى جديداً تماماً مثل النصوص والصور والصوت والكود.</p>
+          <div class="example-box"><strong>مثال:</strong> Gemini، ChatGPT، Midjourney، أدوات توليد الفيديو.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz -->
+    <section id="quiz" class="quiz-card">
+      <h2 class="section-title">اختبر فهمك للتسلسل الهيكلي</h2>
+      <p class="section-sub" id="quizProgress">السؤال 1 من 3</p>
+      <div class="quiz-q" id="quizQuestion"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-footer">
+        <span id="quizFeedback" style="font-weight:700;"></span>
+        <button class="btn-next" id="nextQuizBtn" onclick="nextQuestion()">السؤال التالي ←</button>
+      </div>
+    </section>
+
+    <footer>
+      مشروع ويب تعليمي تفاعلي لشرح التسلسل الهيكلي للذكاء الاصطناعي (AI • ML • DL • Gen AI)
+    </footer>
+  </div>
+
+  <script>
+    const levelsData = {
+      ai: {
+        title: 'الذكاء الاصطناعي (Artificial Intelligence - AI)',
+        sub: 'المظلة الشاملة لكل الأنظمة الذكية',
+        desc: 'هو المجال الأوسع في علوم الحاسوب، ويهدف إلى بناء أنظمة قادرة على أداء مهام تتطلب ذكاءً بشرياً مثل الفهم، الاستنتاج، التخطيط، والتفاعل.',
+        how: 'قد يعتمد على قواعد منطقية مبرمجة مسبقاً (Rule-based) أو على خوارزميات تعلم من البيانات.',
+        examples: 'أنظمة الخبراء، الروبوتات الذكية، المساعدات الصوتية، ألعاب الشطرنج.',
+        relation: 'يمثل الدائرة الخارجية الكبرى التي تضم بداخلها ML و DL و Gen AI.'
+      },
+      ml: {
+        title: 'تعلم الآلة (Machine Learning - ML)',
+        sub: 'فرع من AI يتعلم من البيانات والتجربة',
+        desc: 'بدلاً من كتابة آلاف الشروط البرمجية يدوياً، نُغذّي النموذج بالبيانات ليقوم باكتشاف الأنماط واتخاذ قرارات أو تنبؤات دقيقة.',
+        how: 'التدريب على بيانات تاريخية (Supervised / Unsupervised / Reinforcement Learning).',
+        examples: 'توقع أسعار العقارات، أنظمة التوصية في المتاجر، كشف الاحتيال البنكي.',
+        relation: 'جزء من الذكاء الاصطناعي (AI)، ويحتوي بداخله على التعلم العميق (DL).'
+      },
+      dl: {
+        title: 'التعلم العميق (Deep Learning - DL)',
+        sub: 'فرع من ML يعتمد على الشبكات العصبية العميقة',
+        desc: 'يستخدم شبكات عصبية اصطناعية مكونة من طبقات كثيرة (Deep Neural Networks) لفهم البيانات غير المهيكلة كالصور والصوت والفيديو بدقة عالية.',
+        how: 'تمرير البيانات عبر طبقات متتالية من العُقد العصبية لضبط الأوزان تلقائياً.',
+        examples: 'التعرف على الكلام، تشخيص الأشعة الطبية، الرؤية الحاسوبية في السيارات.',
+        relation: 'فرع متخصص داخل تعلم الآلة (ML)، وهو الأساس الذي بُني عليه الذكاء التوليدي.'
+      },
+      genai: {
+        title: 'الذكاء الاصطناعي التوليدي (Generative AI - Gen AI)',
+        sub: 'فرع من DL يبتكر محتوى جديداً كلياً',
+        desc: 'بينما تركز النماذج التقليدية على التصنيف أو التنبؤ، يقوم الذكاء التوليدي بإنتاج محتوى أصلي جديد (نصوص، صور، برمجة، صوت) يحاكي إبداع البشر.',
+        how: 'النماذج اللغوية الكبيرة (LLMs) ونماذج الانتشار (Diffusion Models) والمحولات (Transformers).',
+        examples: 'Gemini، ChatGPT، Claude، Midjourney، Suno.',
+        relation: 'يمثل القلب الأحدث والأكثر تخصصاً داخل التعلم العميق (DL).'
+      }
+    };
+
+    function selectLevel(key, event) {
+      if (event) event.stopPropagation();
+
+      document.querySelectorAll('.circle').forEach(c => c.classList.remove('active'));
+      const activeCircle = document.querySelector(`.circle[data-key="${key}"]`);
+      if (activeCircle) activeCircle.classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      const activeTab = document.querySelector(`.tab-btn[data-key="${key}"]`);
+      if (activeTab) activeTab.classList.add('active');
+
+      const data = levelsData[key];
+      document.getElementById('dTitle').textContent = data.title;
+      document.getElementById('dSub').textContent = data.sub;
+      document.getElementById('dDesc').textContent = data.desc;
+      document.getElementById('dHow').textContent = data.how;
+      document.getElementById('dExamples').textContent = data.examples;
+      document.getElementById('dRelation').textContent = data.relation;
+    }
+
+    // Quiz Logic
+    const quizData = [
+      {
+        q: 'أي من الخيارات التالية يمثل الترتيب الصحيح من الأعم إلى الأخص؟',
+        options: [
+          'AI → ML → DL → Gen AI',
+          'ML → AI → Gen AI → DL',
+          'Gen AI → DL → ML → AI'
+        ],
+        answer: 0
+      },
+      {
+        q: 'ما التقنية التي تعتمد على الشبكات العصبية متعددة الطبقات؟',
+        options: [
+          'البرمجة التقليدية فقط',
+          'التعلم العميق (Deep Learning)',
+          'قواعد البيانات العلائقية'
+        ],
+        answer: 1
+      },
+      {
+        q: 'أداة تكتب مقالاً جديداً أو ترسم صورة من وصف نصي تُصنف ضمن:',
+        options: [
+          'الذكاء الاصطناعي التوليدي (Gen AI)',
+          'التنقيب اليدوي في البيانات',
+          'أنظمة التشغيل'
+        ],
+        answer: 0
+      }
+    ];
+
+    let currentQ = 0;
+    let answered = false;
+
+    function renderQuiz() {
+      answered = false;
+      const item = quizData[currentQ];
+      document.getElementById('quizProgress').textContent = `السؤال ${currentQ + 1} من ${quizData.length}`;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizFeedback').textContent = '';
+
+      const optionsBox = document.getElementById('quizOptions');
+      optionsBox.innerHTML = item.options
+        .map(
+          (opt, idx) =>
+            `<button class="quiz-opt" onclick="checkAnswer(${idx}, this)">${opt}</button>`
+        )
+        .join('');
+    }
+
+    function checkAnswer(idx, btn) {
+      if (answered) return;
+      answered = true;
+      const correctIdx = quizData[currentQ].answer;
+      const buttons = document.querySelectorAll('.quiz-opt');
+
+      if (idx === correctIdx) {
+        btn.classList.add('correct');
+        document.getElementById('quizFeedback').textContent = 'إجابة صحيحة! أحسنت 👏';
+        document.getElementById('quizFeedback').style.color = '#34d399';
+      } else {
+        btn.classList.add('wrong');
+        buttons[correctIdx].classList.add('correct');
+        document.getElementById('quizFeedback').textContent = 'إجابة غير صحيحة، تم توضيح الإجابة الصحيحة.';
+        document.getElementById('quizFeedback').style.color = '#f87171';
+      }
+    }
+
+    function nextQuestion() {
+      currentQ = (currentQ + 1) % quizData.length;
+      renderQuiz();
+    }
+
+    selectLevel('ai');
+    renderQuiz();
+  </script>
+</body>
+</html>
